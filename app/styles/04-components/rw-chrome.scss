@@ -1,0 +1,320 @@
+/* =========================================================================
+   Rawooden reskin of the starter chrome: header, nav drawer, announcement
+   bar, mobile bottom bar (flat tab bar, no blur), footer, WhatsApp button,
+   and the shared accents on engine pages (breadcrumb, product, cart).
+   Loaded after the Raed component styles so these rules win.
+   ========================================================================= */
+
+body {
+  color: var(--rw-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline-color: var(--rw-gold);
+}
+
+h1,
+h2,
+.s-block__title h2,
+.s-products-carousel__title {
+  font-family: var(--rw-head);
+}
+
+/* ---- Announcement bar (store advertisements) -------------------------- */
+.s-advertisement-content {
+  padding-block: 7px !important;
+}
+
+.s-advertisement-content-main {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+
+  @media (min-width: 1024px) {
+    font-size: 13px !important;
+  }
+}
+
+/* ---- Header -------------------------------------------------------------- */
+.site-header__bar {
+  background: #fff;
+
+  &.is-scrolled {
+    box-shadow: none !important;
+    border-color: var(--rw-line) !important;
+  }
+}
+
+.site-header__bar-inner {
+  min-height: 58px !important;
+
+  @media (min-width: 1024px) {
+    min-height: 72px !important;
+  }
+}
+
+.site-header__bar-outer {
+  min-height: 58px !important;
+
+  @media (min-width: 1024px) {
+    min-height: 72px !important;
+  }
+}
+
+.site-header__bar.is-scrolled .site-header__bar-inner {
+  min-height: 56px !important;
+
+  @media (min-width: 1024px) {
+    min-height: 64px !important;
+  }
+}
+
+.site-header__brand img {
+  height: 36px !important;
+}
+
+.site-header__bar.is-scrolled .site-header__brand img {
+  height: 30px !important;
+}
+
+.header-action {
+  width: 42px;
+  height: 42px;
+  color: var(--rw-ink);
+
+  &:hover {
+    background: var(--rw-soft);
+    color: var(--rw-brand);
+  }
+
+  svg:not(.s-user-menu-dropdown-item *) {
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.7;
+  }
+}
+
+.site-header__mainmenu {
+  font-size: 14.5px;
+  font-weight: 500;
+
+  a:hover,
+  .s-menu-root-level > a:hover {
+    color: var(--rw-brand);
+  }
+}
+
+.site-nav-drawer__link {
+  &:hover,
+  &.is-active {
+    color: var(--rw-brand) !important;
+  }
+}
+
+.site-nav-drawer__link-img {
+  border-radius: 50%;
+  border: 1px solid var(--rw-line);
+  background: #fff;
+}
+
+/* ---- Mobile bottom bar: the design's flat 5-tab bar -------------------- */
+.mobile-bottom-bar-scrim {
+  display: none !important;
+}
+
+.mobile-bottom-bar {
+  padding: 0 !important;
+  pointer-events: auto;
+}
+
+.mobile-bottom-bar__inner {
+  max-width: none !important;
+  height: calc(64px + var(--safe-bottom)) !important;
+  padding: 0 0 var(--safe-bottom) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-top: 1px solid var(--rw-line);
+  background: rgb(255 255 255 / 0.98) !important;
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0 !important;
+}
+
+.mobile-bottom-bar__item {
+  flex-direction: column;
+  gap: 3px !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  color: var(--rw-muted) !important;
+  background: transparent !important;
+  font-size: 11px;
+
+  svg {
+    width: 22px !important;
+    height: 22px !important;
+    stroke-width: 1.7 !important;
+  }
+
+  &.is-active {
+    color: var(--rw-brand) !important;
+    font-weight: 600;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 28px;
+      height: 2.5px;
+      border-radius: 0 0 3px 3px;
+      background: var(--rw-brand);
+      transform: translateX(-50%);
+    }
+  }
+}
+
+.mobile-bottom-bar__label,
+.mobile-bottom-bar__item.is-active .mobile-bottom-bar__label {
+  max-width: none !important;
+  margin: 0 !important;
+  opacity: 1 !important;
+  transform: none !important;
+  font-size: 11px !important;
+  font-weight: inherit !important;
+  line-height: 1.2 !important;
+}
+
+.mobile-bottom-bar__badge {
+  top: -4px;
+  bottom: auto !important;
+  inset-inline-start: auto;
+  left: auto !important;
+  inset-inline-end: -9px;
+  transform: none !important;
+  background: var(--rw-brand) !important;
+  border-color: #fff !important;
+  animation: none !important;
+}
+
+/* ---- Footer ------------------------------------------------------------ */
+.store-footer {
+  font-size: 13.5px;
+
+  h3,
+  h4,
+  .store-footer__title {
+    font-family: var(--rw-head);
+    color: var(--rw-ink);
+  }
+
+  a:hover {
+    color: var(--rw-brand);
+  }
+
+  .social-link,
+  .s-social-link a {
+    background: #fff;
+    border-color: var(--rw-line);
+    color: var(--rw-ink);
+
+    &:hover {
+      background: var(--rw-brand);
+      border-color: var(--rw-brand);
+      color: var(--rw-on-brand);
+      opacity: 1;
+    }
+  }
+}
+
+/* The design keeps the footer on phones too (legal line, links, payments),
+   above the bottom bar; Raed moves it into the account sheet. */
+@media (max-width: 767px) {
+  .store-footer:not(.store-footer--sheet) {
+    > .store-footer__inner,
+    > .store-footer__bottom {
+      display: block !important;
+    }
+
+    padding-bottom: calc(64px + var(--safe-bottom));
+  }
+}
+
+/* ---- WhatsApp float ---------------------------------------------------- */
+.rw-wa {
+  position: fixed;
+  z-index: 215;
+  inset-inline-start: 16px;
+  bottom: calc(64px + var(--safe-bottom) + 16px);
+  height: 48px;
+  min-width: 48px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-inline: 12px;
+  box-shadow: 0 10px 24px -8px rgb(18 140 70 / 0.55);
+  transition:
+    bottom 0.25s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease;
+
+  svg {
+    width: 26px;
+    height: 26px;
+    flex: none;
+  }
+
+  span {
+    display: none;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &.is-hidden {
+    transform: translateX(-90px);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  [dir='ltr'] &.is-hidden {
+    transform: translateX(90px);
+  }
+
+  /* Clear the product page's sticky add-to-cart bar. */
+  body:has(.s-product-sticky-bar, .sticky-add-to-cart) & {
+    bottom: calc(64px + var(--safe-bottom) + 86px);
+  }
+
+  @media (min-width: 768px) {
+    bottom: 24px;
+    inset-inline-start: 24px;
+    height: 52px;
+    padding-inline: 14px;
+
+    span {
+      display: inline;
+    }
+  }
+}
+
+/* ---- Engine pages: shared accents --------------------------------------- */
+.s-breadcrumb-item a:hover {
+  color: var(--rw-brand);
+}
+
+/* Product page and cart titles in the heading font. */
+.s-product-page-title,
+.product-single h1,
+.cart-page h1 {
+  font-family: var(--rw-head);
+}

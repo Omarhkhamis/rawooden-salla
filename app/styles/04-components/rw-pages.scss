@@ -1,0 +1,861 @@
+/* =========================================================================
+   Rawooden inner pages: product (ProductPage / ProductDetails / AddToCartForm /
+   ProductGallery / RwProductExtras), category listing (ProductListPage /
+   RwSubcategories) and cart (CartPage / CartItem / RwCartExtras).
+   Values follow the static design (product.html, category.html, cart.html).
+   ========================================================================= */
+
+/* ---- Shared ------------------------------------------------------------ */
+.breadcrumbs {
+  font-size: 12.5px;
+  color: var(--rw-muted);
+
+  a {
+    color: var(--rw-brand);
+  }
+}
+
+.rw-price--lg {
+  font-size: 26px;
+  gap: 0 8px;
+
+  del {
+    font-size: 15px;
+  }
+}
+
+/* Shipping / help lines: product page under the form, cart under the summary. */
+.rw-pp-ship {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--rw-muted);
+
+  > div {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+    color: var(--rw-brand);
+    flex: none;
+  }
+
+  &__wa {
+    color: var(--rw-ok);
+    font-weight: 500;
+  }
+
+  &__bulk {
+    color: var(--rw-brand);
+    font-weight: 500;
+    text-align: start;
+  }
+
+  a:hover,
+  button:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* ---- Product page ------------------------------------------------------ */
+.rw-pp {
+  padding-top: 8px;
+}
+
+.rw-pp-grid {
+  display: grid;
+  gap: 18px;
+  align-items: start;
+
+  > * {
+    min-width: 0;
+  }
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 44px;
+  }
+}
+
+.rw-pp-gal {
+  padding-bottom: 0 !important;
+
+  /* The main image: whole piece on white, rounded frame; thumbs 62px rounded. */
+  salla-slider.details-slider {
+    .s-slider-container {
+      border: 1px solid var(--rw-line);
+      border-radius: var(--rw-r3);
+      overflow: hidden;
+    }
+
+    .swiper-slide {
+      border-radius: 0;
+      box-shadow: none;
+      --tw-ring-shadow: 0 0 #0000;
+      background: #fff;
+
+      img {
+        object-fit: contain !important;
+        background: #fff;
+      }
+    }
+
+    .s-slider-thumbs {
+      margin-top: 10px;
+    }
+
+    .s-slider-thumbs .s-slider-thumbs-container .swiper-slide {
+      width: 62px !important;
+      height: 62px !important;
+      max-width: 62px;
+      flex: 0 0 62px;
+      border-radius: 12px;
+      border: 1.5px solid var(--rw-line);
+      overflow: hidden;
+
+      &.swiper-slide-thumb-active {
+        border-color: var(--rw-brand);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .s-slider-container {
+        border-radius: 0;
+        border-inline: 0;
+      }
+    }
+  }
+
+  .promotion-title {
+    background: var(--rw-sale);
+    color: #fff;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+  }
+}
+
+.rw-pp-info {
+  padding-bottom: 24px;
+
+  @media (min-width: 768px) {
+    padding-bottom: 48px;
+  }
+
+  .product-form {
+    margin-top: 16px;
+    gap: 16px;
+  }
+}
+
+.rw-pp__cat {
+  display: block;
+  font-size: 12.5px;
+  color: var(--rw-muted);
+}
+
+.rw-pp__title {
+  font-family: var(--rw-head);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 4px 0 6px;
+  color: var(--rw-ink);
+
+  @media (min-width: 768px) {
+    font-size: 28px;
+  }
+}
+
+.rw-pp .product-details__rating {
+  font-size: 13px;
+  color: var(--rw-muted);
+  margin-bottom: 10px;
+
+  .s-rating-stars-selected,
+  .sicon-star2 {
+    color: var(--rw-gold);
+  }
+}
+
+.rw-pp-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 4px 0 12px;
+
+  &__for {
+    font-size: 13px;
+    color: var(--rw-muted);
+  }
+}
+
+/* Tabby / Tamara widgets: the design's two quiet boxes. */
+.rw-pp salla-installment {
+  display: block;
+  margin: 6px 0 4px;
+}
+
+/* Options: sizes as cards (single options use Salla's button grid). */
+.rw-pp {
+  .options-panel {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .s-product-options-option-label {
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--rw-ink);
+  }
+
+  .s-product-options-grid-mode {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 8px;
+
+    label {
+      display: grid;
+      place-items: center;
+      min-height: 46px;
+      padding: 8px 6px;
+      border: 1px solid var(--rw-line) !important;
+      border-radius: 14px !important;
+      background: #fff !important;
+      color: var(--rw-ink) !important;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+      transition:
+        border-color 0.2s,
+        box-shadow 0.2s,
+        background-color 0.2s;
+    }
+
+    input:checked + label {
+      border-color: var(--rw-brand) !important;
+      box-shadow: inset 0 0 0 1px var(--rw-brand);
+      background: #fffcf8 !important;
+      color: var(--rw-brand) !important;
+    }
+
+    input:focus-visible + label {
+      outline: 2px solid var(--rw-gold);
+      outline-offset: 2px;
+    }
+
+    .s-product-options-option-stock-out label,
+    input:disabled + label {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  /* Options with a picture per size (Salla thumbnails). */
+  .s-product-options-thumbnails-wrapper {
+    gap: 8px;
+
+    label {
+      border-radius: 14px;
+      border: 1px solid var(--rw-line);
+      background: #fff;
+      overflow: hidden;
+
+      img {
+        object-fit: contain;
+      }
+    }
+
+    input:checked + label {
+      border-color: var(--rw-brand);
+      box-shadow: inset 0 0 0 1px var(--rw-brand);
+    }
+  }
+}
+
+/* Quantity + add to cart row; buy-now under it as an outline button. */
+.rw-pp .sticky-product-bar {
+  .s-quantity-input-container {
+    height: 50px;
+    border-color: var(--rw-line);
+    border-radius: 14px;
+  }
+
+  .s-quantity-input-increase-button {
+    background: transparent;
+    color: var(--rw-brand);
+    fill: var(--rw-brand);
+  }
+
+  .s-quantity-input-decrease-button {
+    background: transparent;
+    color: var(--rw-brand);
+    fill: var(--rw-brand);
+  }
+
+  .sticky-product-bar__btn .s-button-element,
+  .sticky-product-bar__btn .s-button-btn {
+    height: 50px;
+    border-radius: 14px !important;
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  .s-add-product-button-mini-checkout {
+    --salla-fast-checkout-button-border-radius: 14px;
+  }
+}
+
+.rw-pp-info .rw-pp-ship {
+  margin: 16px 0 14px;
+}
+
+/* Accordion: About · Specifications · Care */
+.rw-acc {
+  margin-top: 6px;
+
+  &__item {
+    border-top: 1px solid var(--rw-line);
+
+    &:last-child {
+      border-bottom: 1px solid var(--rw-line);
+    }
+
+    summary {
+      list-style: none;
+      padding: 14px 0;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--rw-ink);
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::after {
+        content: '+';
+        color: var(--rw-gold);
+        font-size: 20px;
+        line-height: 1;
+      }
+    }
+
+    &[open] summary::after {
+      content: '–';
+    }
+  }
+
+  &__bd {
+    padding-bottom: 14px;
+    color: var(--rw-muted);
+    font-size: 14px;
+    line-height: 1.8;
+
+    .product__description {
+      margin: 0;
+    }
+  }
+
+  &__text {
+    margin: 0;
+    white-space: pre-line;
+  }
+}
+
+/* Reviews band: soft background, cards like the home "from our customers". */
+.rw-pp-reviews {
+  .s-comments-product {
+    border: 0;
+    background: var(--rw-soft);
+  }
+
+  .s-comments h2,
+  .s-comments-title {
+    font-family: var(--rw-head);
+    color: var(--rw-ink);
+  }
+
+  .s-rating-stars-selected {
+    color: var(--rw-gold);
+  }
+}
+
+/* Phones: Salla's sticky add-to-cart bar (`.is-sticky-product-bar`) runs edge
+   to edge right above the flat tab bar (64px), like the design's buy bar. */
+@media (max-width: 640px) {
+  .is-sticky-product-bar .sticky-product-bar {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: calc(64px + var(--safe-bottom)) !important;
+    border-radius: 0 !important;
+    border-top: 1px solid var(--rw-line);
+    box-shadow: none !important;
+    padding: 10px 16px !important;
+  }
+
+  .is-sticky-product-bar.product-single .app-inner {
+    padding-bottom: calc(64px + 130px + var(--flow-safe-bottom)) !important;
+  }
+}
+
+/* ---- Category / listing page ------------------------------------------- */
+.rw-cat {
+  padding-top: 8px;
+}
+
+.rw-cat__title {
+  font-family: var(--rw-head);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.25;
+  margin: 4px 0 0;
+  color: var(--rw-ink);
+}
+
+.rw-subcats {
+  grid-auto-columns: 76px;
+  gap: 10px;
+  margin-top: 14px;
+  scroll-snap-type: x proximity;
+}
+
+.rw-subc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.3;
+  color: var(--rw-ink);
+
+  &__r {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid var(--rw-line);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &--all {
+      font-weight: 600;
+      font-size: 12px;
+      background: var(--rw-cream);
+      color: var(--rw-brand);
+    }
+  }
+
+  &.is-on {
+    font-weight: 600;
+    color: var(--rw-brand);
+
+    .rw-subc__r {
+      box-shadow: 0 0 0 2px var(--rw-brand);
+    }
+  }
+}
+
+/* The filter bar: flat strip with hairlines (the design's .fbar), sticky under the header. */
+.rw-cat .s-catalog-toolbar {
+  margin-block: 14px;
+  border-radius: 0;
+  border-inline: 0;
+  border-color: var(--rw-line);
+  padding-inline: 0;
+  min-height: 52px;
+
+  &__filters-trigger,
+  &__filters-toggle {
+    width: auto;
+    height: 36px;
+    padding-inline: 12px;
+    border-radius: 10px;
+    background: var(--rw-soft);
+    color: var(--rw-ink);
+    font-size: 13.5px;
+    font-weight: 500;
+    gap: 6px;
+
+    svg {
+      width: 17px;
+      height: 17px;
+      color: currentColor;
+    }
+  }
+
+  &__filters-trigger {
+    display: inline-flex;
+    align-items: center;
+
+    @media (min-width: 768px) {
+      display: none;
+    }
+  }
+
+  &__views button {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    color: var(--rw-muted);
+
+    &[aria-pressed='true'] {
+      background: var(--rw-soft);
+      color: var(--rw-ink);
+    }
+  }
+
+  &__sort {
+    color: var(--rw-ink);
+  }
+}
+
+/* Grid: 2 columns on phones, 3 on tablets, 4 on desktop; the design's gaps. */
+.rw-cat .s-products-list-wrapper.s-products-list-vertical-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 12px;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px 16px;
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  &.s-products-list-with-filters {
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+.rw-cat .s-products-list-wrapper.s-products-list-horizontal-cards {
+  display: grid;
+  gap: 12px;
+}
+
+/* Filters sheet + sidebar: chips like the design. */
+#filters-menu,
+#filters-menu-mobile {
+  .s-filters-widget-title,
+  .s-filters-widget-container h3 {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--rw-ink);
+  }
+
+  input[type='checkbox']:checked,
+  input[type='radio']:checked {
+    background-color: var(--rw-brand);
+    border-color: var(--rw-brand);
+  }
+}
+
+/* ---- Cart ------------------------------------------------------------- */
+.rw-cart {
+  padding-top: 8px;
+}
+
+.rw-cart__title {
+  font-family: var(--rw-head);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.25;
+  margin: 4px 0 0;
+  color: var(--rw-ink);
+
+  small {
+    font-family: var(--font-main);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--rw-muted);
+  }
+}
+
+.rw-cart-grid {
+  display: grid;
+  gap: 18px;
+  padding-block: 10px 24px;
+
+  > * {
+    min-width: 0;
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 1fr 390px;
+    gap: 36px;
+    align-items: start;
+    padding-top: 16px;
+  }
+}
+
+.rw-cart-items {
+  display: grid;
+  align-content: start;
+}
+
+.rw-cart__more {
+  justify-self: start;
+  margin-top: 14px;
+}
+
+/* Cart row */
+.rw-cl {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rw-line);
+
+  &__grid {
+    display: grid;
+    gap: 8px;
+  }
+
+  &__main {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 12px 14px;
+    align-items: start;
+
+    @media (min-width: 768px) {
+      grid-template-columns: 120px 1fr;
+    }
+  }
+
+  &__ph {
+    display: block;
+    border-radius: var(--rw-r2);
+    border: 1px solid var(--rw-line);
+    background: #fff;
+
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    font-size: 12.5px;
+    color: var(--rw-muted);
+  }
+
+  &__title {
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--rw-ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    a:hover {
+      color: var(--rw-brand);
+    }
+  }
+
+  /* Stepper · remove · line total, under the info (aligned with it from md). */
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    flex-wrap: wrap;
+
+    @media (min-width: 768px) {
+      padding-inline-start: calc(120px + 14px);
+    }
+  }
+
+  &__rm {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    color: var(--rw-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin-inline-start: auto;
+
+    &:hover {
+      color: var(--rw-sale);
+    }
+  }
+
+  &__total {
+    font-size: 16px;
+  }
+
+  .s-quantity-input-container {
+    height: 40px;
+    border-radius: 12px;
+    border-color: var(--rw-line);
+  }
+
+  .s-quantity-input-increase-button,
+  .s-quantity-input-decrease-button {
+    background: transparent !important;
+    color: var(--rw-brand) !important;
+    fill: var(--rw-brand) !important;
+  }
+
+  .options-panel {
+    margin-top: 10px;
+  }
+}
+
+/* Summary column: the engine CartSummary + payments + trust lines. */
+.rw-cart-side {
+  display: grid;
+  gap: 14px;
+
+  @media (min-width: 1024px) {
+    position: sticky;
+    top: 92px;
+  }
+
+  > div:first-child {
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .shadow-default {
+    box-shadow: none !important;
+    border: 1px solid var(--rw-line);
+    border-radius: var(--rw-r3) !important;
+  }
+
+  h2 {
+    font-family: var(--rw-head);
+    font-size: 19px !important;
+    color: var(--rw-ink);
+  }
+
+  [data-cart-total] {
+    font-family: var(--rw-head);
+    font-size: 21px;
+    color: var(--rw-ink);
+  }
+
+  #cart-submit .s-button-element,
+  .cart-submit-wrap .s-button-element {
+    height: 50px;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  #free-shipping-bar {
+    height: 6px;
+    background: var(--rw-soft-2);
+
+    .progress-bg {
+      height: 6px;
+      background: linear-gradient(90deg, var(--rw-gold), var(--rw-brand));
+    }
+  }
+
+  #free-shipping .rounded-icon {
+    background: var(--rw-brand);
+  }
+}
+
+.rw-cart-trust {
+  display: grid;
+  gap: 12px;
+  padding-top: 4px;
+
+  &__pay {
+    display: block;
+  }
+}
+
+/* Mobile/tablet checkout bar above the bottom tab bar. */
+.rw-cart-bar {
+  position: fixed;
+  z-index: 56;
+  left: 0;
+  right: 0;
+  bottom: calc(64px + var(--safe-bottom));
+  background: #fff;
+  border-top: 1px solid var(--rw-line);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  &__t {
+    flex: 1;
+    line-height: 1.35;
+
+    small {
+      display: block;
+      font-size: 12px;
+      color: var(--rw-muted);
+    }
+  }
+
+  .rw-btn {
+    height: 46px;
+    padding-inline: 20px;
+  }
+
+  @media (min-width: 768px) {
+    bottom: 0;
+  }
+
+  @media (min-width: 1024px) {
+    display: none;
+  }
+}
+
+/* Keep the footer and WhatsApp button clear of the cart bar. */
+@media (max-width: 1023px) {
+  body:has(.rw-cart-bar) {
+    padding-bottom: 72px;
+
+    .rw-wa {
+      bottom: calc(64px + var(--safe-bottom) + 86px);
+    }
+  }
+}
+
+/* Empty cart */
+.no-content-placeholder {
+  color: var(--rw-muted);
+
+  .icon {
+    background: var(--rw-cream);
+    color: var(--rw-gold);
+  }
+
+  p {
+    font-family: var(--rw-head);
+    font-size: 18px;
+    color: var(--rw-ink);
+  }
+}

@@ -5,6 +5,16 @@
    full-width button. `.rw-card--horizontal` is the list view.
    ========================================================================= */
 
+/* The card keeps `s-product-card-entry` for apps that look for it, but the
+   salla-product-card component CSS (loaded globally at runtime) paints that
+   class white with a radius — wrong on the dark offers band. The photo box
+   carries the white, not the card. */
+.rw-card.s-product-card-entry {
+  background: transparent;
+  border-radius: 0;
+  justify-content: flex-start;
+}
+
 .rw-card {
   position: relative;
   display: flex;

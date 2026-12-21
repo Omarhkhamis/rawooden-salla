@@ -26,6 +26,10 @@ vi.mock('@salla.sa/twilight-components-react/comments', () => ({
   },
 }));
 
+vi.mock('@salla.sa/twilight-theme-engine/hooks/HookSlot', () => ({
+  HookSlot: ({ name }: { name: string }) => <i data-hook={name} />,
+}));
+
 vi.mock('../../../app/components/common/BlockHookSlot', () => ({
   BlockHookSlot: ({
     name,
@@ -119,5 +123,25 @@ describe('PageSingle', () => {
 
       expect(commentMounts).toEqual([1, 2]);
     });
+  });
+});
+
+describe('PageSingle hook slots', () => {
+  const hooks = (container: HTMLElement) =>
+    [...container.querySelectorAll('[data-hook]')].map((el) => el.getAttribute('data-hook'));
+
+  it('renders the page and content slots around a regular page, in order', () => {
+    const { container } = render(<PageSingle page={makePage()} />);
+    expect(hooks(container)).toEqual([
+      'page:single.start',
+      'page:single.content.start',
+      'page:single.content.end',
+      'page:single.end',
+    ]);
+  });
+
+  it('keeps the page slots around a customised (app-built) page', () => {
+    const { container } = render(<PageSingle page={makePage({ type: 'customised' })} />);
+    expect(hooks(container)).toEqual(['page:single.start', 'page:single.end']);
   });
 });

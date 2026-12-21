@@ -20,6 +20,9 @@ vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
 vi.mock('@salla.sa/twilight-theme-engine/hooks/useUser', () => ({
   useUser: () => ({ isLoggedIn: true }),
 }));
+vi.mock('@salla.sa/twilight-components-react/search', () => ({
+  SallaSearch: () => <salla-search />,
+}));
 vi.mock('../../../app/components/layout/Footer', () => ({ Footer: () => <footer /> }));
 vi.mock('../../../app/components/layout/Header', () => ({ Header: () => null }));
 vi.mock('../../../app/components/layout/ImportantLinksSheet', () => ({
@@ -100,6 +103,12 @@ describe("ThemeLayout's component translations", () => {
   it('server-renders the footer outside any Suspense boundary, so it hydrates with the page', () => {
     const html = renderToString(<ThemeLayout>page</ThemeLayout>);
     expect(html).toMatch(/<\/main><footer><\/footer>/);
+  });
+
+  // Salla's mobile app hides the header, so the search modal lives in the layout (review note).
+  it('mounts the search modal outside the header', () => {
+    const { container } = render(<ThemeLayout>page</ThemeLayout>);
+    expect(container.querySelector('.rw-global-search salla-search')).toBeTruthy();
   });
 
   it('renders without the SDK, as on the server', () => {

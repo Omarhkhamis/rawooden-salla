@@ -5,6 +5,7 @@ import themeTranslations from 'virtual:twilight/theme-translations';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useUser } from '@salla.sa/twilight-theme-engine/hooks/useUser';
+import { SallaSearch } from '@salla.sa/twilight-components-react/search';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { ImportantLinksSheet } from './ImportantLinksSheet';
@@ -88,6 +89,14 @@ function GlobalModals() {
 
   return (
     <>
+      {/* Search modal, opened by `search::open` (header icon, bottom bar). Mounted here,
+          not in the header: Salla's mobile app hides the header, and search must stay
+          reachable there (review note, Dec 2026). Not lazy, so the event always has a
+          listener. The wrapper hides the SSR skeleton, which would otherwise take room. */}
+      <div className="rw-global-search">
+        <SallaSearch suppressHydrationWarning />
+      </div>
+
       <Suspense>
         <SallaOfferModal />
       </Suspense>

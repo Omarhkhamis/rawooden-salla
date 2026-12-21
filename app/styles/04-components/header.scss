@@ -29,8 +29,9 @@
   height: var(--app-safe-area-top, 0px);
 }
 
-/* `<SallaSearch>` is a modal and takes no room once loaded, but its SSR
-   skeleton sat in the header flow (36px) until hydration (CLS 0.068). */
+/* `<SallaSearch>` (mounted in ThemeLayout) is a modal and takes no room once
+   loaded, but its SSR skeleton sits in the flow (36px) until hydration. */
+.rw-global-search .s-skeleton-search,
 .site-header .s-skeleton-search {
   display: none;
 }

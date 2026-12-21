@@ -124,7 +124,14 @@ function Panel({ title, open, children }: { title: string; open?: boolean; child
 export function RwProductAccordion({ product }: { product: Product }) {
   const { t, locale } = useTranslation();
   const { theme } = useTwilight();
-  const careText = localized(settingsOf(theme).rw_product_care, locale) ?? '';
+  // The theme setting wins (empty hides the panel); unset — a store whose merchant never saved
+  // the theme settings — falls back to the locale text, like the shipping line.
+  const careText =
+    localized(settingsOf(theme).rw_product_care, locale) ??
+    t(
+      'rw.pp.care_text',
+      'Wipe it with a dry cloth and keep it away from water and long periods of direct sun. Oil the wood every few months to keep its colour.'
+    );
 
   if (!product.description && !product.has_metadata && !careText) return null;
 

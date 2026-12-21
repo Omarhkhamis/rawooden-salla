@@ -113,7 +113,9 @@ describe('filter bar on phones', () => {
 });
 
 describe('header search on phones', () => {
-  it("is hidden below md, where the bottom bar has its own search tab", async () => {
+  // Off the home page the bottom bar's search tab replaces it; the home page keeps
+  // it beside the logo, as in the Rawooden design.
+  it("is hidden below md except on the home page", async () => {
     const { css } = sass.compile(`${themeRoot}app/styles/04-components/header.scss`);
     const root = (
       await postcss([tailwindcss({ ...tailwindConfig, content: [{ raw: '' }] })]).process(css, {
@@ -121,7 +123,10 @@ describe('header search on phones', () => {
       })
     ).root;
 
-    const rules = rulesFor(root, '.header-action.site-header__search');
+    const rules = rulesFor(
+      root,
+      '.site-header:not(.site-header--home) .header-action.site-header__search'
+    );
     expect(rules).toHaveLength(1);
     expect(decl(rules[0], 'display')).toBe('none');
     expect((rules[0].parent as AtRule).params).toBe('(max-width: 767px)');

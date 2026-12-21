@@ -22,12 +22,12 @@ import { RwRelated } from '../rawooden/Related';
  * `<Fragment>` and resets for free on every product → product navigation,
  * instead of needing a `useEffect` to reset it by hand.
  */
-function RelatedProducts({ productId }: { productId: number }) {
+function RelatedProducts({ productId, categoryId }: { productId: number; categoryId?: number | string | null }) {
   return (
     <>
       <HookSlot name="product:related.start" />
       <RenderWhenVisible estimatedHeight="0px">
-        <RwRelated productId={productId} />
+        <RwRelated productId={productId} categoryId={categoryId} />
       </RenderWhenVisible>
       <HookSlot name="product:related.end" />
     </>
@@ -152,7 +152,7 @@ export function ProductPage({ product: initialProduct, page }: ProductPageProps)
         scope={blockScope}
       />
 
-      <RelatedProducts productId={product.id} />
+      <RelatedProducts productId={product.id} categoryId={product.category?.id} />
 
       {/* App-block hook `product.single.after_product_recommendations` — end of the product page */}
       <BlockHookSlot

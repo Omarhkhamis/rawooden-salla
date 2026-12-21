@@ -2891,7 +2891,8 @@
                             "description": null,
                             "placeholder": null,
                             "minLength": 0,
-                            "maxLength": 60
+                            "maxLength": 60,
+                            "multilanguage": true
                         }
                     ],
                     "required": false,
@@ -4025,7 +4026,8 @@
                             "description": null,
                             "placeholder": null,
                             "minLength": 0,
-                            "maxLength": 60
+                            "maxLength": 60,
+                            "multilanguage": true
                         },
                         {
                             "type": "string",

@@ -280,6 +280,16 @@
   }
 }
 
+/* Desktop: the price already sits large under the title (`.rw-pp-price`, the same
+   live product figures), so the quantity row drops Raed's second copy, as in the
+   design. Phones keep it: there the row is the fixed purchase bar and the title
+   price has scrolled away. The out-of-stock line stays at every width. */
+@media (min-width: 768px) {
+  .rw-pp .sticky-product-bar__quantity .price-wrapper {
+    display: none !important;
+  }
+}
+
 /* Quantity + add to cart row; buy-now under it as an outline button. */
 .rw-pp .sticky-product-bar {
   .s-quantity-input-container {

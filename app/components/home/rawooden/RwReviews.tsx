@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { Stars } from '../../rawooden/Decor';
 import { RailArrows, RailTrack, SectionHead, useRail } from '../../rawooden/Rail';
 import { num, rows, text } from '../../../lib/rwBlock';
@@ -12,6 +13,9 @@ import { num, rows, text } from '../../../lib/rwBlock';
  */
 export const RwReviews = memo(function RwReviews({ data }: { data: Record<string, unknown> }) {
   const rail = useRail();
+  const { locale } = useTranslation();
+  // Name and city in one caption, with the comma of the page's language.
+  const sep = locale === 'ar' ? '، ' : ', ';
   const items = rows(data.items, 'items')
     .map((get) => ({
       text: text(get('text')),
@@ -31,7 +35,7 @@ export const RwReviews = memo(function RwReviews({ data }: { data: Record<string
           <figure key={i} className="rw-rev">
             <Stars value={r.stars} />
             <blockquote>{r.text}</blockquote>
-            {(r.name || r.city) && <figcaption>{[r.name, r.city].filter(Boolean).join('، ')}</figcaption>}
+            {(r.name || r.city) && <figcaption>{[r.name, r.city].filter(Boolean).join(sep)}</figcaption>}
           </figure>
         ))}
       </RailTrack>

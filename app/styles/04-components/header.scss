@@ -121,18 +121,15 @@
      on mobile to begin with (every other route collapses it above); plain
      `display: none` is fine here, unlike the dropdown below -- nothing about
      this trigger needs to stay reachable off-screen. */
-  .site-header__nav-toggle button{
+  .site-header:not(.site-header--home) .site-header__nav-toggle button {
     display: none;
   }
 
-  /* Home: the bottom nav owns cart + account. Drop the cart icon; keep the
-     user-menu mounted (its bottom sheet still opens from the Account tab) but
-     take it out of the visible bar. No `opacity`/`display:none` — either would
-     also kill the position:fixed dropdown. */
-  .site-header--home .site-header__actions salla-cart-summary {
-    display: none;
-  }
-
+  /* Home (Rawooden design): menu, search and cart stay in the bar next to the
+     logo; the account lives in the bottom nav. Keep the user-menu mounted (its
+     bottom sheet still opens from the Account tab) but take it out of the
+     visible bar. No `opacity`/`display:none` — either would also kill the
+     position:fixed dropdown. */
   .site-header--home .site-header__actions salla-user-menu {
     position: absolute;
     width: 0;
@@ -153,9 +150,10 @@
 }
 
 /* Phones: the bottom bar (`mobile-bottom-bar.scss`, same breakpoint) has its
-   own search tab, so the header's search button goes. */
+   own search tab, so the header's search button goes — except on the home page,
+   where the Rawooden design keeps it beside the logo. */
 @media (max-width: 767px) {
-  .header-action.site-header__search {
+  .site-header:not(.site-header--home) .header-action.site-header__search {
     display: none;
   }
 }

@@ -36,6 +36,22 @@
   display: none;
 }
 
+/* The search modal lives in ThemeLayout (after the footer) so it survives the
+   Salla app hiding the header. Salla's React wrapper only loads `<salla-search>`
+   once its spot scrolls into view (HydrationBoundary + IntersectionObserver), so
+   down there it never loaded and the header search button did nothing. Pin the
+   wrapper, zero-height, to the top of the viewport: it is "in view" at once, the
+   component loads on page load, and it blocks no clicks. z-index above the
+   sticky header (45), user menu (210/215) and bottom bar (220) so the modal
+   (z 200 inside this box) covers them. */
+.rw-global-search {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 0;
+  z-index: 230;
+}
+
 /* Row 1 — action bar. The ad above it and the intro row below it scroll away
    normally. Once the page is scrolled past the top, `is-scrolled` (set from
    Header.tsx) pins the bar with `position: fixed` and shrinks it into a solid,

@@ -3226,7 +3226,7 @@
                     "label": "المنتجات",
                     "id": "products",
                     "format": "dropdown-list",
-                    "description": "منتجات محددة، أو تصنيف/وسم من القائمة",
+                    "description": "منتجات محددة يدويًا. يُتجاهل إذا اخترت تصنيفًا بالأسفل.",
                     "selected": [],
                     "options": [],
                     "required": false,
@@ -3236,6 +3236,20 @@
                     "maxLength": 20,
                     "minLength": 0,
                     "value": []
+                },
+                {
+                    "id": "category",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": "أو اعرض منتجات تصنيف",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "selected": [],
+                    "options": [],
+                    "source": "categories",
+                    "multichoice": false,
+                    "searchable": true,
+                    "required": false,
+                    "description": "يعرض أحدث منتجات التصنيف ويتحدّث وحده عند إضافة منتجات. رابط «عرض الكل» يذهب للتصنيف إن تركته فارغًا."
                 },
                 {
                     "type": "number",

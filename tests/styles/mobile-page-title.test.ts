@@ -132,3 +132,21 @@ describe('header search on phones', () => {
     expect((rules[0].parent as AtRule).params).toBe('(max-width: 767px)');
   });
 });
+
+describe('global search wrapper', () => {
+  // Salla's SallaSearch wrapper only loads the component once its spot is in view;
+  // after the footer it never was, and the header search button did nothing.
+  it('is pinned to the top of the viewport so the search loads on page load', async () => {
+    const { css } = sass.compile(`${themeRoot}app/styles/04-components/header.scss`);
+    const root = (
+      await postcss([tailwindcss({ ...tailwindConfig, content: [{ raw: '' }] })]).process(css, {
+        from: undefined,
+      })
+    ).root;
+
+    const rules = rulesFor(root, '.rw-global-search');
+    expect(rules).toHaveLength(1);
+    expect(decl(rules[0], 'position')).toBe('fixed');
+    expect(decl(rules[0], 'height')).toBe('0');
+  });
+});

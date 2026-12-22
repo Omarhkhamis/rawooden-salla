@@ -109,6 +109,21 @@ export function categories(value: unknown): CategoryItem[] {
   );
 }
 
+/**
+ * The category picked in a block's single `source: "categories"` field. The editor may send it as
+ * a bare id, a `{ value }` option or a full category object (with `url`); accept
+ * each, as a one-item array or on its own.
+ */
+export function pickedCategory(value: unknown): { id: number; url: string } | null {
+  const first = Array.isArray(value) ? value[0] : value;
+  if (first == null || first === '') return null;
+  const obj = typeof first === 'object' ? (first as Record<string, unknown>) : null;
+  const raw = obj ? (obj.id ?? obj.value ?? obj.id_) : first;
+  const id = Number(raw);
+  if (!Number.isFinite(id) || id <= 0) return null;
+  return { id, url: obj && typeof obj.url === 'string' ? obj.url : '' };
+}
+
 /** The discount a product shows, as a whole percent (0 when not on sale). */
 export function discountPercent(p: Pick<Product, 'is_on_sale' | 'sale_price' | 'regular_price' | 'price'>): number {
   if (!p.is_on_sale) return 0;
